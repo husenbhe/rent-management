@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bedding Rental</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'rentals/css/style.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.8/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.8/index.global.min.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'item_list' %}">Items</a>
+    <a href="{% url 'booking_list' %}">Bookings</a>
+    <a href="{% url 'booking_create' %}">New Booking</a>
+    <span class="right">Logged in as {{ request.user.username }} | <a href="{% url 'logout' %}">Logout</a></span>
+  </nav>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

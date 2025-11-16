@@ -1,0 +1,35 @@
+{% extends 'rentals/base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<section class="cards">
+  <div class="card">
+    <h3>Items</h3>
+    <p>{{ items.count }}</p>
+  </div>
+  <div class="card">
+    <h3>Recent Bookings</h3>
+    <ul>
+      {% for b in bookings %}
+        <li>{{ b }} - {{ b.status }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Booking Calendar</h2>
+  <div id="calendar"></div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var calendarEl = document.getElementById('calendar');
+  var calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: 'dayGridMonth',
+    events: '{% url "calendar_events" %}',
+    height: 600
+  });
+  calendar.render();
+});
+</script>
+{% endblock %}

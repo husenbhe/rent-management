@@ -1,0 +1,32 @@
+:root{
+  --cloud: #CECBCB; /* Cloud */
+  --zeus: #282216;  /* Zeus */
+  --kabul: #614641; /* Kabul */
+  --shadow: #7F0951;/* Shadow */
+  --bg: #151515;
+  --muted: #bdbdbd;
+}
+
+body {
+  background: linear-gradient(180deg, #0f0f10, #171717);
+  color: var(--cloud);
+  font-family: Inter, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.topbar {
+  background: linear-gradient(90deg, var(--zeus), rgba(0,0,0,0.6));
+  padding: 12px 20px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.topbar a { color: var(--cloud); text-decoration:none; margin-right: 8px; }
+.topbar .right { margin-left:auto; color:var(--muted); }
+
+.container { padding: 20px; max-width:1100px; margin:0 auto; }
+
+.card { background: rgba(255,255,255,0.03); padding: 16px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.5); margin-bottom: 12px; }
+.cards { display:flex; gap: 12px; }
+.card h3 { color: var(--kabul); }

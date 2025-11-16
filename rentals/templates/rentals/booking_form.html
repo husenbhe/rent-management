@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if form.instance.pk %}Edit Booking{% else %}New Booking{% endif %}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #1b1b1b;
+            color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #282828;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            width: 420px;
+        }
+        h2 {
+            text-align: center;
+            color: #f8f8f8;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input, select, textarea {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #3a3a3a;
+            color: #fff;
+            font-size: 14px;
+        }
+        input[type="date"] {
+            color-scheme: dark;
+        }
+        button {
+            background-color: #7F0951;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #a81168;
+        }
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            text-align: center;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        a:hover {
+            color: #fff;
+        }
+        .availability {
+            font-size: 13px;
+            margin-top: -5px;
+        }
+        .available {
+            color: #36c36c;
+        }
+        .unavailable {
+            color: #ff5c5c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>{% if form.instance.pk %}Edit Booking{% else %}New Booking{% endif %}</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div id="availability-message" class="availability"></div>
+
+            <button type="submit">{% if form.instance.pk %}Update Booking{% else %}Create Booking{% endif %}</button>
+        </form>
+        <a href="{% url 'booking_list' %}">Back to Bookings</a>
+    </div>
+
+    <script>
+        // Optional: Live availability check using AJAX (requires Django endpoint)
+        document.addEventListener("DOMContentLoaded", () => {
+            const itemField = document.querySelector("#id_item");
+            const startField = document.querySelector("#id_start_date");
+            const endField = document.querySelector("#id_end_date");
+            const quantityField = document.querySelector("#id_quantity");
+            const msgDiv = document.getElementById("availability-message");
+
+            function checkAvailability() {
+                if (itemField.value && startField.value && endField.value && quantityField.value) {
+                    fetch(`/check-availability/?item=${itemField.value}&start=${startField.value}&end=${endField.value}&quantity=${quantityField.value}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.available) {
+                                msgDiv.textContent = "Item is available for the selected dates.";
+                                msgDiv.className = "availability available";
+                            } else {
+                                msgDiv.textContent = "Item is not available for the selected dates.";
+                                msgDiv.className = "availability unavailable";
+                            }
+                        });
+                } else {
+                    msgDiv.textContent = "";
+                }
+            }
+
+            [itemField, startField, endField, quantityField].forEach(el => {
+                el.addEventListener("change", checkAvailability);
+            });
+        });
+    </script>
+</body>
+</html>

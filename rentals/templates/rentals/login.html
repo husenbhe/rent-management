@@ -1,0 +1,101 @@
+{% load static %}
+
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Admin Login | Bedding Rental</title> <link rel="stylesheet" href="{% static 'rentals/css/style.css' %}"> <style> body { background: linear-gradient(180deg, #0f0f10, #171717); font-family: Inter, Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: #CECBCB; /* Cloud */ }
+.login-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 40px 32px;
+  width: 340px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+h2 {
+  text-align: center;
+  color: #7F0951; /* Shadow */
+  margin-bottom: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+label {
+  font-size: 14px;
+  color: #CECBCB;
+  margin-bottom: 4px;
+}
+
+input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid #614641; /* Kabul */
+  border-radius: 6px;
+  padding: 10px;
+  color: #CECBCB;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #7F0951;
+  box-shadow: 0 0 4px #7F0951;
+}
+
+button {
+  background: #7F0951; /* Shadow */
+  border: none;
+  border-radius: 6px;
+  color: #CECBCB;
+  font-weight: 600;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #614641; /* Kabul */
+}
+
+.errorlist {
+  list-style: none;
+  padding: 0;
+  color: #ff7675;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #888;
+}
+
+</style> </head> <body> <div class="login-card"> <h2>Admin Login</h2>
+{% if form.errors %}
+<ul class="errorlist">
+  {% for field, errors in form.errors.items %}
+    {% for error in errors %}
+      <li>{{ error }}</li>
+    {% endfor %}
+  {% endfor %}
+</ul>
+{% endif %}
+
+<form method="post" action="{% url 'login' %}">
+  {% csrf_token %}
+  <label for="id_username">Username</label>
+  <input type="text" name="username" id="id_username" required>
+
+  <label for="id_password">Password</label>
+  <input type="password" name="password" id="id_password" required>
+
+  <button type="submit">Login</button>
+</form>
+
+<div class="footer">
+  Bedding Rental Management System © {{ now|date:"Y" }}
+</div>
+
+</div> </body> </html>

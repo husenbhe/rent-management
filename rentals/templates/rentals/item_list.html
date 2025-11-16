@@ -1,0 +1,91 @@
+{% extends 'rentals/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1>Item Inventory</h1> 
+<div class="actions">
+    <a href="{% url 'item_create' %}" class="btn">+ Add New Item</a> 
+</div> 
+{% if low_stock_items %}
+  <div class="low-stock-alert">
+    ⚠️ Low stock alert: 
+    {% for item in low_stock_items %}
+      {{ item.name }} ({{ item.available_stock }} left){% if not forloop.last %}, {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+<form method="get" style="margin-bottom: 15px;">
+  <label for="category">Filter by Category:</label>
+  <select name="category" id="category" onchange="this.form.submit()">
+    <option value="">All</option>
+    {% for key, value in categories %}
+      <option value="{{ key }}" {% if selected_category == key %}selected{% endif %}>{{ value }}</option>
+    {% endfor %}
+  </select>
+</form>
+<table class="item-table"> 
+    <thead> 
+        <tr> 
+            <th>ID</th> 
+            <th>Image</th> 
+            <th>Name</th>
+            <th>Category</th> 
+            <th>Available / Total</th> 
+            <th>Rent/Day</th> 
+            <th>Created</th> 
+        </tr> 
+    </thead> 
+    <tbody>
+         {% for item in items %}
+          <tr> <td>
+            {{ item.id }}
+        </td> 
+        <td> 
+            {% if item.image %} <img src="{{ item.image.url }}" alt="{{ item.name }}" class="thumb"> 
+            {% else %} <span class="no-img">No Image</span> 
+            {% endif %}
+         </td>
+             <td>{{ item.name }}</td> 
+             <td>{{ item.get_category_display }}</td>
+             <td>
+              {% if item.available_stock <= 3 %}
+              <span style="color: #ff5c5c; font-weight: bold;">{{ item.available_stock }}</span>
+              {% else %}
+               <span>{{ item.available_stock }}</span>
+              {% endif %}
+              / {{ item.total_stock }}
+             </td>
+            <td>₹{{ item.rent_price_per_day }}</td>
+            <td>{{ item.created_at|date:"M d, Y" }}</td> 
+            <td>
+               <a href="{% url 'item_edit' item.id %}" class="btn small">Edit</a>
+               <form action="{% url 'item_delete' item.id %}" method="POST" style="display:inline;">
+                {% csrf_token %}
+               <button type="submit" class="btn small" onclick="return confirm('Delete this item?');">Delete</button>
+               </form>
+             </td>
+        </tr> {% empty %} <tr>
+            <td colspan="7" style="text-align:center;">No items added yet.</td>
+        </tr> {% endfor %}
+        
+     </tbody> 
+    </table>
+     <style> 
+        h1 { color: #CECBCB; margin-bottom: 20px; } 
+    .actions { text-align: right; margin-bottom: 10px; } 
+    .btn { background: #7F0951; /* Shadow */ color: #CECBCB;
+               padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: 0.3s; } 
+    .btn:hover { background: #614641; /* Kabul */ } .item-table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.03); border-radius: 10px; overflow: hidden; } .item-table th, .item-table td { padding: 10px 12px; border-bottom: 1px solid #333; text-align: left; color: #CECBCB; } .item-table th { background: #282216; /* Zeus */ color: #CECBCB; } .thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #614641; } .no-img { font-size: 13px; color: #999; } .badge { padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; } .available { background: #2e7d32; /* green */ color: #CECBCB; } .unavailable { background: #b71c1c; /* red */ color: #CECBCB; } @media (max-width: 768px) { .item-table th, .item-table td { padding: 8px; font-size: 14px; } .thumb { width: 50px; height: 50px; } } 
+    .low-stock { background: #ff9800; color: #fff; }
+    .low-stock-alert {
+  background-color: #b71c1c;
+  color: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+    </style>
+        
+{% endblock %}
